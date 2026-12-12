@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login &amp; Registration — PeerBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e74cf57fd65f15d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172554',
+        'royal-blue': '#2563EB',
+        'soft-violet': '#7C3AED',
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-95': '#EEF0FF',
+        'primary-90': '#DBE1FF',
+        'secondary': '#4F5C8E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B7C4FD',
+        'on-secondary-container': '#435081',
+        'tertiary': '#6A1EDB',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8343F4',
+        'on-tertiary-container': '#F7EDFF',
+        'tertiary-95': '#F7EDFF',
+        'tertiary-90': '#EADDFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#172554',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F3FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E7E7F3',
+        'surface-container-highest': '#E1E2ED',
+        'on-surface': '#172554',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'inverse-surface': '#172554',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B4C5FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'card': '14px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Minimal Auth Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-royal-blue to-soft-violet flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2"></path>
+            <path d="M15 7h2a5 5 0 1 1 0 10h-2"></path>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>
+        <div>
+          <span class="font-headline text-title-md text-deep-navy">PeerBridge</span>
+          <span class="hidden sm:inline font-label text-label-md text-on-surface-variant ml-2">BCET Durgapur</span>
+        </div>
+      </a>
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Campus Verification Status & Info -->
+      <aside class="lg:col-span-5 flex flex-col gap-5">
+        <div class="bg-gradient-to-br from-deep-navy to-primary rounded-card p-6 text-on-primary shadow-md flex flex-col gap-4">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container-lowest/15">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md">BCET Campus Gate</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-primary">Your Campus. Your Skills. Your Community.</h1>
+          <p class="font-body text-body-md text-on-primary-container">
+            Sign in with your Bengal College of Engineering &amp; Technology credentials to post help requests, apply to assist peers, and message classmates safely.
+          </p>
+        </div>
+
+        <!-- College Verification Status Card -->
+        <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title text-title-md text-deep-navy">College Verification Status</span>
+            <span id="verification-badge" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Verified BCET</span>
+          </div>
+          <p id="verification-desc" class="font-body text-body-md text-on-surface-variant">
+            Email domain <span class="font-mono text-mono-md text-deep-navy">@bcetdgp.ac.in</span> and student roll number are cross-checked before unlocking messaging.
+          </p>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="setVerificationState(&#39;verified&#39;)" class="px-3 py-1.5 rounded-DEFAULT bg-primary-95 text-primary font-label text-label-md hover:bg-primary-90 transition-colors duration-state-change">Preview Verified</button>
+            <button type="button" onclick="setVerificationState(&#39;pending&#39;)" class="px-3 py-1.5 rounded-DEFAULT bg-warning-container text-on-warning-container font-label text-label-md hover:opacity-90 transition-colors duration-state-change">Preview Pending</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Auth Card -->
+      <section class="lg:col-span-7 bg-surface-container-lowest rounded-card border border-outline-variant p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+        <!-- Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-1 p-1 rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+            <button role="tab" id="tab-register" aria-selected="true" aria-controls="panel-register" tabindex="0" onclick="switchAuthTab(&#39;register&#39;)" class="py-2.5 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Student Registration</span>
+            </button>
+            <button role="tab" id="tab-login" aria-selected="false" aria-controls="panel-login" tabindex="-1" onclick="switchAuthTab(&#39;login&#39;)" class="py-2.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Student Login</span>
+            </button>
+          </div>
+
+          <!-- Success Alert -->
+          <div id="auth-success" hidden class="mt-5 p-4 rounded-DEFAULT bg-success-container text-on-success-container flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <p class="font-label text-label-lg">Verification email sent!</p>
+              <p class="font-body text-body-md">Check your @bcetdgp.ac.in inbox or continue straight to your Student Dashboard.</p>
+              <a href="../dashboard/StudentDashboard.html" class="inline-flex items-center gap-1 mt-2 font-label text-label-lg underline">Go to Dashboard</a>
+            </div>
+          </div>
+
+          <!-- Register Panel -->
+          <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" class="mt-6 flex flex-col gap-4" onsubmit="handleAuthSubmit(event, &#39;register&#39;)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-navy">Full Name</span>
+                <input id="reg-name" type="text" required placeholder="e.g. Aarav Chatterjee" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-navy">Student ID / Roll Number</span>
+                <input id="reg-roll" type="text" required placeholder="BCET/CSE/23/042" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+              </label>
+            </div>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-navy">College Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+                <input id="reg-email" type="email" required placeholder="aarav.cse23@bcetdgp.ac.in" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest pl-10 pr-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+              </div>
+              <span id="reg-email-error" hidden role="alert" class="font-label text-label-md text-error">Please use your official @bcetdgp.ac.in email address.</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-deep-navy">Department</span>
+                <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+                  <option>Computer Science &amp; Engineering (CSE)</option>
+                  <option>Information Technology (IT)</option>
+                  <option>Electronics &amp; Comm. (ECE)</option>
+                  <option>Electrical Engineering (EE)</option>
+                  <option>Mechanical Engineering (ME)</option>
+                  <option>Civil Engineering (CE)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-deep-navy">Semester</span>
+                <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+                  <option>1st Semester</option>
+                  <option>2nd Semester</option>
+                  <option>3rd Semester</option>
+                  <option>4th Semester</option>
+                  <option selected>5th Semester</option>
+                  <option>6th Semester</option>
+                  <option>7th Semester</option>
+                  <option>8th Semester</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-deep-navy">Password</span>
+              <div class="relative flex items-center">
+                <input id="reg-password" type="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 pr-11 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+                <button type="button" aria-label="Toggle password visibility" onclick="togglePassword(&#39;reg-password&#39;)" class="absolute right-3 text-on-surface-variant hover:text-deep-navy">
+                  <span class="material-symbols-outlined text-[20px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-DEFAULT bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Verified Student Account</span>
+            </button>
+          </form>
+
+          <!-- Login Panel -->
+          <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" hidden class="mt-6 flex flex-col gap-4" onsubmit="handleAuthSubmit(event, &#39;login&#39;)">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-navy">College Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+                <input type="email" required value="aarav.cse23@bcetdgp.ac.in" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest pl-10 pr-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-deep-navy">Password</span>
+                <a href="#" class="font-label text-label-md text-primary hover:underline">Forgot password?</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" required value="••••••••••" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 pr-11 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-90 focus:outline-none">
+                <button type="button" aria-label="Toggle password visibility" onclick="togglePassword(&#39;login-password&#39;)" class="absolute right-3 text-on-surface-variant hover:text-deep-navy">
+                  <span class="material-symbols-outlined text-[20px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-DEFAULT bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to PeerBridge</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function switchAuthTab(mode) {
+      const isReg = mode === 'register';
+      document.getElementById('tab-register').setAttribute('aria-selected', isReg);
+      document.getElementById('tab-login').setAttribute('aria-selected', !isReg);
+      document.getElementById('tab-register').className = isReg
+        ? 'py-2.5 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change'
+        : 'py-2.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+      document.getElementById('tab-login').className = !isReg
+        ? 'py-2.5 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change'
+        : 'py-2.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+      document.getElementById('panel-register').hidden = !isReg;
+      document.getElementById('panel-login').hidden = isReg;
+      document.getElementById('auth-success').hidden = true;
+    }
+
+    function togglePassword(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function setVerificationState(state) {
+      const badge = document.getElementById('verification-badge');
+      const desc = document.getElementById('verification-desc');
+      if (state === 'pending') {
+        badge.textContent = 'Pending OTP';
+        badge.className = 'px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        desc.textContent = 'A 6-digit verification code has been sent to your @bcetdgp.ac.in email. Enter it to activate your profile.';
+      } else {
+        badge.textContent = 'Verified BCET';
+        badge.className = 'px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+        desc.innerHTML = 'Email domain <span class="font-mono text-mono-md text-deep-navy">@bcetdgp.ac.in</span> and student roll number are cross-checked before unlocking messaging.';
+      }
+    }
+
+    function handleAuthSubmit(e, mode) {
+      e.preventDefault();
+      if (mode === 'register') {
+        const email = document.getElementById('reg-email').value.trim();
+        const err = document.getElementById('reg-email-error');
+        if (!email.endsWith('@bcetdgp.ac.in')) {
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+      }
+      document.getElementById('auth-success').hidden = false;
+    }
+  </script>
+
+
+</body></html>

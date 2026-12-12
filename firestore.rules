@@ -1,0 +1,285 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. User Profiles & Isolated PII
+    match /users/{userId} {
+      function validUser(d) {
+        return d.keys().hasAll(['uid', 'name', 'dept', 'sem', 'avatar', 'verified', 'completedHelp', 'rating', 'reviewCount', 'skills', 'interests', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['uid', 'name', 'dept', 'sem', 'avatar', 'verified', 'completedHelp', 'rating', 'reviewCount', 'skills', 'interests', 'createdAt', 'updatedAt'])
+          && d.name is string && d.name.size() <= 80
+          && d.dept is string && d.dept.size() <= 100
+          && d.sem is string && d.sem.size() <= 50
+          && d.avatar is string && d.avatar.size() <= 500
+          && d.verified is bool
+          && d.completedHelp is number && d.rating is number && d.reviewCount is number
+          && d.skills is list && d.skills.size() <= 15 && (d.skills.size() == 0 || d.skills[0] is string)
+          && d.interests is list && d.interests.size() <= 15 && (d.interests.size() == 0 || d.interests[0] is string)
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && userId.size() <= 128 && request.auth.uid == userId;
+      allow list: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && userId.size() <= 128 && userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && request.auth.uid == userId && validUser(request.resource.data)
+        && request.resource.data.uid == request.auth.uid && request.resource.data.verified == true
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true
+        && userId.size() <= 128 && request.auth.uid == userId && validUser(request.resource.data)
+        && request.resource.data.uid == resource.data.uid && request.resource.data.verified == resource.data.verified
+        && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'dept', 'sem', 'avatar', 'completedHelp', 'rating', 'reviewCount', 'skills', 'interests', 'updatedAt']);
+
+      match /private/{docId} {
+        function validPrivate(d) {
+          return d.keys().hasAll(['uid', 'email', 'rollNumber', 'blockedPeers', 'createdAt', 'updatedAt'])
+            && d.keys().hasOnly(['uid', 'email', 'rollNumber', 'blockedPeers', 'createdAt', 'updatedAt'])
+            && d.email is string && d.email.size() <= 160
+            && d.rollNumber is string && d.rollNumber.size() <= 40
+            && d.blockedPeers is list && d.blockedPeers.size() <= 50 && (d.blockedPeers.size() == 0 || d.blockedPeers[0] is string)
+            && d.createdAt is timestamp && d.updatedAt is timestamp;
+        }
+
+        allow get: if request.auth != null && docId == 'info' && request.auth.uid == userId;
+        allow list: if request.auth != null && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if request.auth != null && request.auth.token.email_verified == true
+          && docId == 'info' && request.auth.uid == userId && validPrivate(request.resource.data)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+        allow update: if request.auth != null && request.auth.token.email_verified == true
+          && docId == 'info' && request.auth.uid == userId && validPrivate(request.resource.data)
+          && request.resource.data.uid == resource.data.uid && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'rollNumber', 'blockedPeers', 'updatedAt']);
+      }
+    }
+
+    // 2. Help Requests
+    match /requests/{requestId} {
+      function validRequest(d) {
+        return d.keys().hasAll(['id', 'ownerUid', 'title', 'category', 'compensationType', 'deadlineLabel', 'deadlineBucket', 'summary', 'description', 'requesterName', 'requesterBadge', 'requesterAvatar', 'status', 'isPublic', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['id', 'ownerUid', 'title', 'category', 'compensationType', 'budgetInr', 'deadlineLabel', 'deadlineBucket', 'summary', 'description', 'requesterName', 'requesterBadge', 'requesterAvatar', 'attachmentName', 'status', 'isPublic', 'createdAt', 'updatedAt'])
+          && d.title is string && d.title.size() >= 3 && d.title.size() <= 160
+          && d.category is string && d.category.size() <= 40
+          && d.compensationType in ['free', 'paid']
+          && d.summary is string && d.summary.size() <= 240
+          && d.description is string && d.description.size() <= 4000
+          && d.requesterName is string && d.requesterName.size() <= 80
+          && d.status in ['open', 'awaiting', 'in-progress', 'completed']
+          && d.isPublic is bool && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && requestId.size() <= 128 && (resource.data.isPublic == true || resource.data.ownerUid == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.isPublic == true || resource.data.ownerUid == request.auth.uid);
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && requestId.size() <= 128 && requestId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validRequest(request.resource.data)
+        && request.resource.data.id == requestId && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status in ['open', 'awaiting']
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true
+        && requestId.size() <= 128 && validRequest(request.resource.data)
+        && resource.data.ownerUid == request.auth.uid && resource.data.status != 'completed'
+        && request.resource.data.id == resource.data.id && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'title', 'summary', 'updatedAt']);
+      allow delete: if request.auth != null && request.auth.token.email_verified == true && requestId.size() <= 128 && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // 3. Peer Offers (including Short Note)
+    match /offers/{offerId} {
+      function validOffer(d) {
+        return d.keys().hasAll(['id', 'requestId', 'requestTitle', 'requesterUid', 'requesterName', 'helperUid', 'helperName', 'helperMeta', 'helperAvatar', 'compensationLabel', 'status', 'note', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['id', 'requestId', 'requestTitle', 'requesterUid', 'requesterName', 'helperUid', 'helperName', 'helperMeta', 'helperAvatar', 'compensationLabel', 'status', 'note', 'createdAt', 'updatedAt'])
+          && d.requestId is string && d.requestId.size() <= 128
+          && d.requestTitle is string && d.requestTitle.size() <= 160
+          && d.helperName is string && d.helperName.size() <= 80
+          && d.status in ['Offer Pending', 'Accepted', 'Rejected', 'In Progress', 'Completed']
+          && d.note is string && d.note.size() <= 1000
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && offerId.size() <= 128 && (resource.data.helperUid == request.auth.uid || resource.data.requesterUid == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.helperUid == request.auth.uid || resource.data.requesterUid == request.auth.uid);
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && offerId.size() <= 128 && offerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validOffer(request.resource.data)
+        && request.resource.data.id == offerId && request.resource.data.helperUid == request.auth.uid
+        && request.resource.data.helperUid != request.resource.data.requesterUid
+        && request.resource.data.status == 'Offer Pending'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && exists(/databases/$(database)/documents/requests/$(request.resource.data.requestId))
+        && get(/databases/$(database)/documents/requests/$(request.resource.data.requestId)).data.ownerUid == request.resource.data.requesterUid;
+      allow update: if request.auth != null && request.auth.token.email_verified == true
+        && offerId.size() <= 128 && validOffer(request.resource.data)
+        && request.resource.data.id == resource.data.id && request.resource.data.helperUid == resource.data.helperUid
+        && request.resource.data.requesterUid == resource.data.requesterUid && request.resource.data.requestId == resource.data.requestId
+        && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time
+        && resource.data.status == 'Offer Pending'
+        && ((request.auth.uid == resource.data.requesterUid && request.resource.data.status in ['Accepted', 'Rejected'] && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
+          || (request.auth.uid == resource.data.helperUid && request.resource.data.status == 'Offer Pending' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['note', 'updatedAt'])));
+    }
+
+    // 4. Activity Tasks
+    match /activities/{activityId} {
+      function validActivity(d) {
+        return d.keys().hasAll(['id', 'ownerUid', 'peerUid', 'title', 'peerName', 'peerMeta', 'compensationLabel', 'status', 'scheduleOrDate', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['id', 'ownerUid', 'peerUid', 'title', 'peerName', 'peerMeta', 'compensationLabel', 'status', 'scheduleOrDate', 'ratingLabel', 'createdAt', 'updatedAt'])
+          && d.title is string && d.title.size() <= 160
+          && d.peerName is string && d.peerName.size() <= 80
+          && d.status in ['In Progress', 'Completed']
+          && d.scheduleOrDate is string && d.scheduleOrDate.size() <= 160
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && activityId.size() <= 128 && (resource.data.ownerUid == request.auth.uid || resource.data.peerUid == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.ownerUid == request.auth.uid || resource.data.peerUid == request.auth.uid);
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && activityId.size() <= 128 && activityId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validActivity(request.resource.data)
+        && request.resource.data.id == activityId && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'In Progress'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true
+        && activityId.size() <= 128 && validActivity(request.resource.data)
+        && (resource.data.ownerUid == request.auth.uid || resource.data.peerUid == request.auth.uid)
+        && resource.data.status != 'Completed'
+        && request.resource.data.id == resource.data.id && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.peerUid == resource.data.peerUid && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'scheduleOrDate', 'ratingLabel', 'updatedAt']);
+    }
+
+    // 5. Shared Messaging Threads & Master Gate Messages Subcollection
+    match /threads/{threadId} {
+      function validThread(d) {
+        return d.keys().hasAll(['id', 'creatorUid', 'recipientUid', 'requestId', 'shortTopic', 'lastTimestamp', 'creatorName', 'creatorMeta', 'creatorAvatar', 'recipientName', 'recipientMeta', 'recipientAvatar', 'unreadByCreator', 'unreadByRecipient', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['id', 'creatorUid', 'recipientUid', 'requestId', 'shortTopic', 'lastTimestamp', 'creatorName', 'creatorMeta', 'creatorAvatar', 'recipientName', 'recipientMeta', 'recipientAvatar', 'unreadByCreator', 'unreadByRecipient', 'createdAt', 'updatedAt'])
+          && d.shortTopic is string && d.shortTopic.size() <= 120
+          && d.lastTimestamp is string && d.lastTimestamp.size() <= 40
+          && d.unreadByCreator is bool && d.unreadByRecipient is bool
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && threadId.size() <= 128 && (resource.data.creatorUid == request.auth.uid || resource.data.recipientUid == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.creatorUid == request.auth.uid || resource.data.recipientUid == request.auth.uid);
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && threadId.size() <= 128 && threadId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validThread(request.resource.data)
+        && request.resource.data.id == threadId && request.resource.data.creatorUid == request.auth.uid
+        && request.resource.data.creatorUid != request.resource.data.recipientUid
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true
+        && threadId.size() <= 128 && validThread(request.resource.data)
+        && (resource.data.creatorUid == request.auth.uid || resource.data.recipientUid == request.auth.uid)
+        && request.resource.data.id == resource.data.id && request.resource.data.creatorUid == resource.data.creatorUid
+        && request.resource.data.recipientUid == resource.data.recipientUid && request.resource.data.requestId == resource.data.requestId
+        && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastTimestamp', 'unreadByCreator', 'unreadByRecipient', 'updatedAt']);
+
+      match /messages/{messageId} {
+        function isMember() {
+          let t = get(/databases/$(database)/documents/threads/$(threadId)).data;
+          return t.creatorUid == request.auth.uid || t.recipientUid == request.auth.uid;
+        }
+        function validMsg(d) {
+          return d.keys().hasAll(['id', 'senderUid', 'senderName', 'text', 'timestamp', 'createdAt'])
+            && d.keys().hasOnly(['id', 'senderUid', 'senderName', 'text', 'timestamp', 'attachmentName', 'createdAt'])
+            && d.text is string && d.text.size() >= 1 && d.text.size() <= 2000
+            && d.senderName is string && d.senderName.size() <= 80
+            && d.timestamp is string && d.timestamp.size() <= 40
+            && d.createdAt is timestamp;
+        }
+
+        allow get: if request.auth != null && threadId.size() <= 128 && messageId.size() <= 128 && isMember();
+        allow list: if request.auth != null && resource.data.senderUid != '' && isMember();
+        allow create: if request.auth != null && request.auth.token.email_verified == true
+          && messageId.size() <= 128 && messageId.matches('^[a-zA-Z0-9_\\-]+$')
+          && validMsg(request.resource.data)
+          && request.resource.data.id == messageId && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && exists(/databases/$(database)/documents/threads/$(threadId)) && isMember();
+      }
+    }
+
+    // 6. Owner-Scoped Notifications
+    match /notifications/{notifId} {
+      function validNotif(d) {
+        return d.keys().hasAll(['id', 'recipientUid', 'kind', 'textPrefix', 'kindLabel', 'unread', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['id', 'recipientUid', 'kind', 'actor', 'textPrefix', 'highlight', 'textSuffix', 'kindLabel', 'unread', 'actionLabel', 'actionRoute', 'createdAt', 'updatedAt'])
+          && d.kind in ['response', 'message', 'status']
+          && d.textPrefix is string && d.textPrefix.size() <= 240
+          && d.kindLabel is string && d.kindLabel.size() <= 40
+          && d.unread is bool && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && notifId.size() <= 128 && resource.data.recipientUid == request.auth.uid;
+      allow list: if request.auth != null && resource.data.recipientUid == request.auth.uid;
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && notifId.size() <= 128 && notifId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validNotif(request.resource.data)
+        && request.resource.data.id == notifId && request.resource.data.recipientUid == request.auth.uid
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null && request.auth.token.email_verified == true
+        && notifId.size() <= 128 && validNotif(request.resource.data)
+        && resource.data.recipientUid == request.auth.uid
+        && request.resource.data.id == resource.data.id && request.resource.data.recipientUid == resource.data.recipientUid
+        && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unread', 'updatedAt']);
+    }
+
+    // 7. Public Campus Peer Reviews
+    match /reviews/{reviewId} {
+      function validReview(d) {
+        return d.keys().hasAll(['id', 'reviewerUid', 'reviewerName', 'reviewerMeta', 'reviewerAvatar', 'date', 'rating', 'comment', 'isPublic', 'createdAt'])
+          && d.keys().hasOnly(['id', 'reviewerUid', 'reviewerName', 'reviewerMeta', 'reviewerAvatar', 'date', 'rating', 'comment', 'isPublic', 'createdAt'])
+          && d.comment is string && d.comment.size() >= 1 && d.comment.size() <= 1000
+          && d.reviewerName is string && d.reviewerName.size() <= 80
+          && d.isPublic is bool && d.createdAt is timestamp;
+      }
+
+      allow get: if request.auth != null && reviewId.size() <= 128 && (resource.data.isPublic == true || resource.data.reviewerUid == request.auth.uid);
+      allow list: if request.auth != null && (resource.data.isPublic == true || resource.data.reviewerUid == request.auth.uid);
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && reviewId.size() <= 128 && reviewId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validReview(request.resource.data)
+        && request.resource.data.id == reviewId && request.resource.data.reviewerUid == request.auth.uid
+        && request.resource.data.isPublic == true && request.resource.data.createdAt == request.time;
+    }
+
+    // 8. Reporter-Scoped Safety & Moderation Reports (Immutable)
+    match /safetyReports/{reportId} {
+      function validSafetyReport(d) {
+        return d.keys().hasAll(['id', 'reporterUid', 'reporterName', 'reason', 'details', 'status', 'createdAt', 'updatedAt'])
+          && d.keys().hasOnly(['id', 'reporterUid', 'reporterName', 'reason', 'details', 'status', 'createdAt', 'updatedAt'])
+          && d.id is string && d.id.size() <= 128 && d.id.matches('^[a-zA-Z0-9_\\-]+$')
+          && d.reporterUid is string && d.reporterUid.size() <= 128 && d.reporterUid.matches('^[a-zA-Z0-9_\\-]+$')
+          && d.reporterName is string && d.reporterName.size() >= 1 && d.reporterName.size() <= 80
+          && d.reason is string && d.reason.size() >= 1 && d.reason.size() <= 100
+          && d.details is string && d.details.size() >= 1 && d.details.size() <= 2000
+          && d.status in ['submitted', 'under_review', 'resolved']
+          && d.createdAt is timestamp && d.updatedAt is timestamp;
+      }
+
+      allow get: if request.auth != null && reportId.size() <= 128 && resource.data.reporterUid == request.auth.uid;
+      allow list: if request.auth != null && resource.data.reporterUid == request.auth.uid;
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && reportId.size() <= 128 && reportId.matches('^[a-zA-Z0-9_\\-]+$')
+        && validSafetyReport(request.resource.data)
+        && request.resource.data.id == reportId
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // 9. Startup Connection Healthcheck Doc
+    match /test/connection {
+      allow get: if request.auth != null;
+    }
+  }
+}

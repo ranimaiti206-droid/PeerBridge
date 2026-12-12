@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeerBridge — Your Campus. Your Skills. Your Community.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e74cf57fd65f15d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172554',
+        'royal-blue': '#2563EB',
+        'soft-violet': '#7C3AED',
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-95': '#EEF0FF',
+        'primary-90': '#DBE1FF',
+        'secondary': '#4F5C8E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B7C4FD',
+        'on-secondary-container': '#435081',
+        'tertiary': '#6A1EDB',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8343F4',
+        'on-tertiary-container': '#F7EDFF',
+        'tertiary-95': '#F7EDFF',
+        'tertiary-90': '#EADDFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#172554',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F3FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E7E7F3',
+        'surface-container-highest': '#E1E2ED',
+        'on-surface': '#172554',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'inverse-surface': '#172554',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B4C5FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'card': '14px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Site Navigation -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="LandingPage.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+        <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-royal-blue to-soft-violet flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2"></path>
+            <path d="M15 7h2a5 5 0 1 1 0 10h-2"></path>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-deep-navy leading-none">PeerBridge</span>
+          <span class="font-label text-label-md text-on-surface-variant leading-tight">BCET Durgapur</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+        <a href="#categories" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Categories</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+        <a href="#featured" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Featured Requests</a>
+        <a href="#trust-safety" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Trust &amp; Safety</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="../auth/AuthPortal.html" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-DEFAULT text-primary font-label text-label-lg hover:bg-primary-95 transition-colors duration-state-change">
+          Sign In
+        </a>
+        <a href="../auth/AuthPortal.html#register" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-DEFAULT bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Join BCET</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-b from-surface-container-lowest via-surface to-surface-container-low border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-primary-95 border border-primary-90 text-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+            <span class="font-label text-label-md">Exclusive to BCET Durgapur Students</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-deep-navy text-balance">
+            Need Help? Find Your People.
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            PeerBridge connects Bengal College of Engineering and Technology students who need academic, project, design, or campus help with verified peers ready to step in — voluntarily or for an agreed budget.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="../explore/ExploreRequests.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-DEFAULT bg-primary text-on-primary shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Requests</span>
+            </a>
+            <a href="../post-request/PostRequest.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-DEFAULT bg-surface-container-lowest text-primary border border-outline-variant shadow-sm hover:bg-primary-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Post a Request</span>
+            </a>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-xl overflow-hidden border border-outline-variant shadow-md bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCO7hiD8B1wD9ZW5Ng4ue-w-OYdEfmBhlVIOj2PjY2rFGDvTgngVxc7XLeALzLVY3SFWktFd15MCX6j1gNqrLs0VddfhMdoaHVBEI4B4uIVYw3yYn-vKLkzO0RHWPY7OZlK_mAPhf4IWggbBsvRu2nZ7jSLCksOYbJh2_e8xzvhF9nYEjoWsdFJm6kznXGcQFFpGljW9WrLWxYS154CljnrvOqJ7jtj372KIxB4E7rim4bYkYo6hiWciPucPeNLiTXbuxi7MY0ZD-hnbFs" alt="Illustration of BCET college students collaborating, studying together, and helping each other with laptops and notebooks" class="w-full h-72 sm:h-96 object-cover" data-stitch-original-src="ff35548f758fd4d1===../../images/hero_students_collab_illustration.jpg">
+          </div>
+          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 sm:right-6 bg-surface-container-lowest rounded-card border border-outline-variant p-4 shadow-md flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1FOryXCb0FFXuQpg1ljxOWDvDatiUN7a8YPhKAFVX6C9tSRnzSgvw1mFHEBlAEf7gshD0pZFcK0-JJPfwhyRPsXteLalTipWt0_x-YO3u_UMYgPocFpekSxPI-Zoty4ofcZVQ3_VpSTTuB-qi8PtkdTjYQ0lpiKjJnOQ4WJseHLp6OMRVA6r6xICZTyXCflPcTK2bUqlpKODjUtRjifSiZ4zSUNmSI0FIN9_UTYP45JSknWFUlQ" alt="Ananya Sen" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-stitch-original-src="5502e262bc97033d===../../images/avatar_ananya.jpg">
+              <div>
+                <p class="font-title text-title-md text-deep-navy">Ananya Sen • ECE 6th Sem</p>
+                <p class="font-label text-label-md text-on-surface-variant">Completed PCB Layout Review with Rohan</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">Verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">Browse Help by Category</h2>
+          <p class="font-body text-body-lg text-on-surface-variant mt-1">From MAKAUT exam prep to final-year project sprints and campus errands.</p>
+        </div>
+        <a href="../explore/ExploreRequests.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+          <span>View all requests</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-primary-95 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Academic Help</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">1-on-1 concept doubt clearing, lab viva prep, and numericals.</p>
+        </a>
+
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-tertiary-95 text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Notes Sharing</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Clean lecture notes, MAKAUT organizers, and solved question banks.</p>
+        </a>
+
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-primary-95 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Project Guidance</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mini-project architecture, IEEE paper formatting, and viva decks.</p>
+        </a>
+
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-tertiary-95 text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Design &amp; Presentation</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Seminar PPTs, tech-fest posters, Figma wireframes, and reports.</p>
+        </a>
+
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-primary-95 text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Coding &amp; Technical Help</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Debugging C/Python/Java, React setups, Git, and DSA practice.</p>
+        </a>
+
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-tertiary-95 text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Campus Assistance</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Lab manual printouts, hostel parcel pickups, and club coordination.</p>
+        </a>
+
+        <a href="../explore/ExploreRequests.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm hover:border-primary-container transition-colors duration-state-change flex flex-col gap-3 h-full">
+          <div class="w-10 h-10 rounded-DEFAULT bg-surface-container-low text-deep-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+          </div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Other Campus Skills</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Photography for club events, resume proofreading, or placement mock interviews with seniors.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-surface-container-low border-y border-outline-variant py-14 lg:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">How PeerBridge Works</h2>
+          <p class="font-body text-body-lg text-on-surface-variant mt-1">Simple, transparent peer collaboration built for busy semester schedules.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_note</span>
+            </div>
+            <h3 class="font-title text-title-lg text-deep-navy">Post what you need</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Describe your task, attach reference files, set a deadline, and choose Voluntary or a clear student budget.</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-DEFAULT bg-tertiary text-on-tertiary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handshake</span>
+            </div>
+            <h3 class="font-title text-title-lg text-deep-navy">Connect with a verified peer</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Review offers from verified BCET classmates and seniors, check their ratings, and chat directly.</p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-DEFAULT bg-deep-navy text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">task_alt</span>
+            </div>
+            <h3 class="font-title text-title-lg text-deep-navy">Complete and review</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Meet at the central library or collaborate online, mark the task complete, and leave a helpful review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Student Requests -->
+    <section id="featured" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-navy">Featured Campus Requests</h2>
+          <p class="font-body text-body-lg text-on-surface-variant mt-1">Live help requests from BCET students across departments.</p>
+        </div>
+        <a href="../explore/ExploreRequests.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline">
+          <span>Explore all requests</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md">Coding &amp; Technical Help</span>
+              <span class="px-3 py-1 rounded-full bg-tertiary-95 text-tertiary font-mono text-mono-md tabular-nums">₹300</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Fix Flask API CORS &amp; Deployment Issue</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Our 5th-sem mini project backend works locally on port 5000 but fails on Render. Need 30 mins of live debugging.</p>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD07xWKkc36DFFNhrE9vyzuFwbsuG6wTA7ItLtUUSwUhz8V3TC8WgYHebJNwevRAYJekH3Zh9UGANV-3xteBoBE63XyJvX3_6nxa5rOgfgFQkpxMqgtD6wo-tCIlFV8Yins5xnqCofDAj1oO5xe-lhLrhgfn9Q0Zcq59slA8QS6z5L2MQQd31yH85gUS633knclaM-AVXLoQ4aNBoL1LHWXygC_EIoC4K7FWIvPjS-uHUPkSxY3" alt="Sneha Roy" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="77cb68866a24924f===../../images/avatar_sneha.jpg">
+              <div>
+                <p class="font-label text-label-md text-deep-navy">Sneha Roy</p>
+                <p class="font-label text-label-md text-on-surface-variant">IT • 5th Sem</p>
+              </div>
+            </div>
+            <a href="../request-detail/RequestDetail.html" class="font-label text-label-lg text-primary hover:underline">View</a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md">Notes Sharing</span>
+              <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Voluntary</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Digital Signal Processing Unit 3 &amp; 4 Notes</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Missed two weeks due to illness. Looking for clean scanned notes for FFT &amp; Z-Transform before CA3.</p>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVpH8-J2gXbiXNZVQycMR80fIj6xP5Qx4oTfRLEih4QthVwwGQkEi8qIFUSWjGpm2PJI3FEoTwafN62J4Z1ctXgQ-aiSHlD--RxR7p4gM694FMnbMf7VSqp76k0vXWQiGfgUVWc2L7ylNrmLF4mEoXTiWW2aLmsk7tgZyToJRT9A50vp9SQrkaUDTeutCsZ4SoCp3b9H7xWAQGjCFvlDseZL2xQZDF61YWIAK0X38lMqc1mS8Z" alt="Rohan Das" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="e0578b308ffdd917===../../images/avatar_rohan.jpg">
+              <div>
+                <p class="font-label text-label-md text-deep-navy">Rohan Das</p>
+                <p class="font-label text-label-md text-on-surface-variant">ECE • 6th Sem</p>
+              </div>
+            </div>
+            <a href="../request-detail/RequestDetail.html" class="font-label text-label-lg text-primary hover:underline">View</a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md">Design &amp; Presentation</span>
+              <span class="px-3 py-1 rounded-full bg-tertiary-95 text-tertiary font-mono text-mono-md tabular-nums">₹200</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Smart India Hackathon Pitch Deck Polish</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Need help turning our 10-slide technical draft into a crisp visual presentation for internal screening.</p>
+          </div>
+          <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfAR6jC8h5Kg3YN5QvxPbLLadX0VhxD64Wtj0MUlMWokPe3OQb2j3carMpf2DBGqWOydw1GfJ9hExOcxgzUJeNO_6VgHUw9wsK_yz8rF3s4xoQYcsKIPxBkGBHqpCIEo-RcGhLjd7XLwjW9w0YkPjor4UHDl6JwkXBES8U5gKsuxHDve6PIogqT2bajkuYuTVYm9-8OqkxXVJ_9IeX3kv9BGzrYOWUCqahujnbmwnWalQ-xSJj" alt="Aarav Chatterjee" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="dd09fbd39f245d25===../../images/avatar_aarav.jpg">
+              <div>
+                <p class="font-label text-label-md text-deep-navy">Aarav Chatterjee</p>
+                <p class="font-label text-label-md text-on-surface-variant">CSE • 5th Sem</p>
+              </div>
+            </div>
+            <a href="../request-detail/RequestDetail.html" class="font-label text-label-lg text-primary hover:underline">View</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Trust & Safety Section -->
+    <section id="trust-safety" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-24">
+      <div class="rounded-xl bg-gradient-to-r from-deep-navy to-primary p-8 lg:p-12 text-on-primary shadow-md grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container-lowest/15 text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield</span>
+            <span class="font-label text-label-md">Campus Trust &amp; Safety</span>
+          </div>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">Built exclusively for verified BCET students.</h2>
+          <p class="font-body text-body-lg text-on-primary-container max-w-prose">
+            Every account requires an active BCET Durgapur roll number and college email verification. Transparent peer reviews, in-app messaging, and one-click reporting keep our campus community respectful and safe.
+          </p>
+          <div class="pt-2">
+            <a href="../trust-safety/TrustSafety.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-DEFAULT bg-surface-container-lowest text-deep-navy font-label text-label-lg hover:bg-primary-95 transition-colors duration-state-change">
+              <span>Read Community Guidelines</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-card bg-surface-container-lowest/10 border border-on-primary/20 p-4 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-inverse-primary" aria-hidden="true">badge</span>
+            <h3 class="font-title text-title-md text-on-primary">ID &amp; Email Verified</h3>
+            <p class="font-body text-body-md text-on-primary-container">Only @bcetdgp.ac.in students can post or apply.</p>
+          </div>
+          <div class="rounded-card bg-surface-container-lowest/10 border border-on-primary/20 p-4 flex flex-col gap-2">
+            <span class="material-symbols-outlined text-[24px] text-inverse-primary" aria-hidden="true">gavel</span>
+            <h3 class="font-title text-title-md text-on-primary">Report &amp; Block</h3>
+            <p class="font-body text-body-md text-on-primary-container">Fast moderation for any academic misuse or spam.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-DEFAULT bg-gradient-to-br from-royal-blue to-soft-violet flex items-center justify-center" aria-hidden="true">
+          <svg class="w-4 h-4 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2"></path>
+            <path d="M15 7h2a5 5 0 1 1 0 10h-2"></path>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>
+        <div>
+          <p class="font-title text-title-md text-deep-navy">PeerBridge</p>
+          <p class="font-label text-label-md text-on-surface-variant">Your Campus. Your Skills. Your Community. • BCET Durgapur, West Bengal</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="../explore/ExploreRequests.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Explore</a>
+        <a href="../auth/AuthPortal.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Sign In</a>
+        <a href="../trust-safety/TrustSafety.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Trust &amp; Safety</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

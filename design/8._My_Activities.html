@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Activities — PeerBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e74cf57fd65f15d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172554',
+        'royal-blue': '#2563EB',
+        'soft-violet': '#7C3AED',
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-95': '#EEF0FF',
+        'primary-90': '#DBE1FF',
+        'secondary': '#4F5C8E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B7C4FD',
+        'on-secondary-container': '#435081',
+        'tertiary': '#6A1EDB',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8343F4',
+        'on-tertiary-container': '#F7EDFF',
+        'tertiary-95': '#F7EDFF',
+        'tertiary-90': '#EADDFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#172554',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F3FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E7E7F3',
+        'surface-container-highest': '#E1E2ED',
+        'on-surface': '#172554',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'inverse-surface': '#172554',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B4C5FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'card': '14px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen">
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-surface-container-lowest border-r border-outline-variant z-30 min-h-screen">
+    <div class="p-5 border-b border-outline-variant">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-royal-blue to-soft-violet flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>
+        <div>
+          <span class="font-headline text-title-md text-deep-navy block leading-none">PeerBridge</span>
+          <span class="font-label text-label-md text-on-surface-variant">BCET Durgapur</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="p-4">
+      <a href="../post-request/PostRequest.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-lg">Post a Request</span>
+      </a>
+    </div>
+
+    <nav aria-label="Sidebar" class="flex-1 px-3 py-2 flex flex-col gap-1 overflow-y-auto">
+      <a href="../dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="../explore/ExploreRequests.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        <span>Explore Requests</span>
+      </a>
+      <a href="MyActivities.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-primary-95 text-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+        <span>My Activities</span>
+      </a>
+      <a href="../messages/Messages.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+          <span>Messages</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">3</span>
+      </a>
+      <a href="../notifications/Notifications.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span>Notifications</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-tertiary-95 text-tertiary font-label text-label-md tabular-nums">4</span>
+      </a>
+      <a href="../profile/StudentProfile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span>Profile</span>
+      </a>
+      <a href="../trust-safety/TrustSafety.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+        <span>Trust &amp; Safety</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-outline-variant flex items-center justify-between gap-2">
+      <a href="../profile/StudentProfile.html" class="flex items-center gap-2.5 min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfAR6jC8h5Kg3YN5QvxPbLLadX0VhxD64Wtj0MUlMWokPe3OQb2j3carMpf2DBGqWOydw1GfJ9hExOcxgzUJeNO_6VgHUw9wsK_yz8rF3s4xoQYcsKIPxBkGBHqpCIEo-RcGhLjd7XLwjW9w0YkPjor4UHDl6JwkXBES8U5gKsuxHDve6PIogqT2bajkuYuTVYm9-8OqkxXVJ_9IeX3kv9BGzrYOWUCqahujnbmwnWalQ-xSJj" alt="Aarav Chatterjee" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="dd09fbd39f245d25===../../images/avatar_aarav.jpg">
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-deep-navy truncate">Aarav Chatterjee</p>
+          <p class="font-label text-label-md text-on-surface-variant truncate">CSE • 5th Sem</p>
+        </div>
+      </a>
+      <a href="../auth/AuthPortal.html" aria-label="Sign out" class="p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-4 h-14 flex items-center justify-between">
+    <span class="font-headline text-title-md text-deep-navy">My Activities</span>
+    <a href="../profile/StudentProfile.html">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfAR6jC8h5Kg3YN5QvxPbLLadX0VhxD64Wtj0MUlMWokPe3OQb2j3carMpf2DBGqWOydw1GfJ9hExOcxgzUJeNO_6VgHUw9wsK_yz8rF3s4xoQYcsKIPxBkGBHqpCIEo-RcGhLjd7XLwjW9w0YkPjor4UHDl6JwkXBES8U5gKsuxHDve6PIogqT2bajkuYuTVYm9-8OqkxXVJ_9IeX3kv9BGzrYOWUCqahujnbmwnWalQ-xSJj" alt="Aarav Chatterjee" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="dd09fbd39f245d25===../../images/avatar_aarav.jpg">
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="lg:pl-64 pb-24 lg:pb-10 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6">
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-md text-deep-navy">My Activities</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Manage your posted requests, offers sent to peers, and active collaborations.</p>
+        </div>
+        <a href="../post-request/PostRequest.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container self-start">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>New Request</span>
+        </a>
+      </div>
+
+      <!-- Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Activity status tabs" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+          <button role="tab" id="tab-requests" aria-selected="true" aria-controls="panel-requests" onclick="switchActTab(&#39;requests&#39;, this)" class="act-tab px-4 py-2 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg">My Requests (2)</button>
+          <button role="tab" id="tab-offers" aria-selected="false" aria-controls="panel-offers" onclick="switchActTab(&#39;offers&#39;, this)" class="act-tab px-4 py-2 rounded-sm text-on-surface-variant hover:text-deep-navy font-label text-label-lg">My Offers (2)</button>
+          <button role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress" onclick="switchActTab(&#39;progress&#39;, this)" class="act-tab px-4 py-2 rounded-sm text-on-surface-variant hover:text-deep-navy font-label text-label-lg">In Progress (1)</button>
+          <button role="tab" id="tab-completed" aria-selected="false" aria-controls="panel-completed" onclick="switchActTab(&#39;completed&#39;, this)" class="act-tab px-4 py-2 rounded-sm text-on-surface-variant hover:text-deep-navy font-label text-label-lg">Completed (2)</button>
+        </div>
+
+        <!-- Panel: My Requests -->
+        <div role="tabpanel" id="panel-requests" aria-labelledby="tab-requests" class="act-panel mt-5 flex flex-col gap-4">
+          <article class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-md">Open • 3 Offers</span>
+                <span class="font-label text-label-md text-on-surface-variant">Due 16 Dec • ₹200</span>
+              </div>
+              <h2 class="font-title text-title-md text-deep-navy">Smart India Hackathon Pitch Deck Polish</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Design &amp; Presentation • Posted 1 day ago</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="../request-detail/RequestDetail.html" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Review Offers</a>
+              <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).hidden = false" class="px-3.5 py-2 rounded-DEFAULT border border-outline-variant text-error font-label text-label-md hover:bg-error-container/30">Cancel</button>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Awaiting Offers</span>
+                <span class="font-label text-label-md text-on-surface-variant">Due 18 Dec • Voluntary</span>
+              </div>
+              <h2 class="font-title text-title-md text-deep-navy">Compiler Design Unit 2 Solved Question Bank</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Notes Sharing • Posted 4 hours ago</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="../request-detail/RequestDetail.html" class="px-4 py-2 rounded-DEFAULT border border-outline-variant text-deep-navy font-label text-label-md hover:bg-surface-container-low">View Request</a>
+              <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).hidden = false" class="px-3.5 py-2 rounded-DEFAULT border border-outline-variant text-error font-label text-label-md hover:bg-error-container/30">Cancel</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel: My Offers -->
+        <div role="tabpanel" id="panel-offers" aria-labelledby="tab-offers" hidden class="act-panel mt-5 flex flex-col gap-4">
+          <article class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary-95 text-tertiary font-label text-label-md">Offer Pending</span>
+                <span class="font-label text-label-md text-on-surface-variant">For Sneha Roy • ₹300</span>
+              </div>
+              <h2 class="font-title text-title-md text-deep-navy">Fix Flask API CORS &amp; Render Deployment Issue</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Sent 45 mins ago • IT 5th Sem</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a href="../messages/Messages.html" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Open Chat</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel: In Progress -->
+        <div role="tabpanel" id="panel-progress" aria-labelledby="tab-progress" hidden class="act-panel mt-5 flex flex-col gap-4">
+          <article class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-95 text-primary font-label text-label-md">In Progress</span>
+                <span class="font-label text-label-md text-on-surface-variant">With Ananya Sen • ₹150</span>
+              </div>
+              <h2 class="font-title text-title-md text-deep-navy">DBMS Normalization &amp; ER Diagram Review</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Meeting scheduled today at 5:00 PM • Central Library</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="../messages/Messages.html" class="px-4 py-2 rounded-DEFAULT border border-outline-variant text-deep-navy font-label text-label-md hover:bg-surface-container-low">Message Peer</a>
+              <button type="button" onclick="alert(&#39;Marked as complete!&#39;)" class="px-4 py-2 rounded-DEFAULT bg-success text-on-success font-label text-label-md">Mark Complete</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel: Completed -->
+        <div role="tabpanel" id="panel-completed" aria-labelledby="tab-completed" hidden class="act-panel mt-5 flex flex-col gap-4">
+          <article class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Completed</span>
+                <span class="font-label text-label-md text-on-surface-variant">Helped Rohan Das • Voluntary</span>
+              </div>
+              <h2 class="font-title text-title-md text-deep-navy">Git Branching &amp; Merge Conflict Resolution</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Completed 10 Dec 2026 • Rated 5.0 ★</p>
+            </div>
+            <a href="../trust-safety/TrustSafety.html" class="px-4 py-2 rounded-DEFAULT border border-outline-variant text-primary font-label text-label-md hover:bg-primary-95">View Review</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancel-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cancel-title" class="fixed inset-0 z-50 bg-deep-navy/50 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 max-w-sm w-full shadow-lg flex flex-col gap-4">
+      <h2 id="cancel-title" class="font-headline text-title-lg text-deep-navy">Cancel this request?</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Peers who already sent offers will be notified that the request is closed.</p>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).hidden = true" class="px-4 py-2 rounded-DEFAULT border border-outline-variant font-label text-label-lg text-deep-navy">Keep Request</button>
+        <button type="button" onclick="document.getElementById(&#39;cancel-modal&#39;).hidden = true" class="px-4 py-2 rounded-DEFAULT bg-error text-on-error font-label text-label-lg">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-around py-2 px-1">
+    <a href="../dashboard/StudentDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+      <span class="font-label text-label-md">Home</span>
+    </a>
+    <a href="../explore/ExploreRequests.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+      <span class="font-label text-label-md">Explore</span>
+    </a>
+    <a href="../post-request/PostRequest.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+      <span class="font-label text-label-md">Post</span>
+    </a>
+    <a href="../messages/Messages.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+      <span class="font-label text-label-md">Messages</span>
+    </a>
+    <a href="../profile/StudentProfile.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      <span class="font-label text-label-md">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    function switchActTab(key, btn) {
+      document.querySelectorAll('.act-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'act-tab px-4 py-2 rounded-sm text-on-surface-variant hover:text-deep-navy font-label text-label-lg';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'act-tab px-4 py-2 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg';
+      document.querySelectorAll('.act-panel').forEach(p => p.hidden = true);
+      document.getElementById('panel-' + key).hidden = false;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public campus student profile with non-PII attributes and skills.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "dept": { "type": "string", "maxLength": 100 },
+        "sem": { "type": "string", "maxLength": 50 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "verified": { "type": "boolean" },
+        "completedHelp": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "skills": { "type": "array" },
+        "interests": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "name", "dept", "sem", "avatar", "verified",
+        "completedHelp", "rating", "reviewCount", "skills", "interests",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only isolated PII for a verified BCET student account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "rollNumber": { "type": "string", "maxLength": 40 },
+        "blockedPeers": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "rollNumber", "blockedPeers", "createdAt", "updatedAt"]
+    },
+    "HelpRequest": {
+      "title": "HelpRequest",
+      "description": "Campus peer help request posted by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": [
+            "Academic Help", "Notes Sharing", "Project Guidance",
+            "Design & Presentation", "Coding & Technical Help", "Campus Assistance", "Other"
+          ]
+        },
+        "compensationType": { "type": "string", "enum": ["free", "paid"] },
+        "budgetInr": { "type": "number" },
+        "deadlineLabel": { "type": "string", "maxLength": 60 },
+        "deadlineBucket": { "type": "string", "enum": ["today", "week", "later"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "requesterName": { "type": "string", "maxLength": 80 },
+        "requesterBadge": { "type": "string", "maxLength": 60 },
+        "requesterAvatar": { "type": "string", "maxLength": 500 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["open", "awaiting", "in-progress", "completed"] },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUid", "title", "category", "compensationType",
+        "deadlineLabel", "deadlineBucket", "summary", "description",
+        "requesterName", "requesterBadge", "requesterAvatar",
+        "status", "isPublic", "createdAt", "updatedAt"
+      ]
+    },
+    "PeerOffer": {
+      "title": "PeerOffer",
+      "description": "Offer submitted by a peer helper with a short note for the request owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "requestId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "requestTitle": { "type": "string", "maxLength": 160 },
+        "requesterUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 80 },
+        "helperUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "helperName": { "type": "string", "maxLength": 80 },
+        "helperMeta": { "type": "string", "maxLength": 60 },
+        "helperAvatar": { "type": "string", "maxLength": 500 },
+        "compensationLabel": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Offer Pending", "Accepted", "Rejected", "In Progress", "Completed"] },
+        "note": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "requestId", "requestTitle", "requesterUid", "requesterName",
+        "helperUid", "helperName", "helperMeta", "helperAvatar",
+        "compensationLabel", "status", "note", "createdAt", "updatedAt"
+      ]
+    },
+    "ActivityTask": {
+      "title": "ActivityTask",
+      "description": "Active or completed collaboration task between two campus peers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "peerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "peerName": { "type": "string", "maxLength": 80 },
+        "peerMeta": { "type": "string", "maxLength": 60 },
+        "compensationLabel": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["In Progress", "Completed"] },
+        "scheduleOrDate": { "type": "string", "maxLength": 160 },
+        "ratingLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUid", "peerUid", "title", "peerName", "peerMeta",
+        "compensationLabel", "status", "scheduleOrDate", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Shared 1-to-1 peer conversation header between creator and recipient.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "creatorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recipientUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "requestId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "shortTopic": { "type": "string", "maxLength": 120 },
+        "lastTimestamp": { "type": "string", "maxLength": 40 },
+        "creatorName": { "type": "string", "maxLength": 80 },
+        "creatorMeta": { "type": "string", "maxLength": 60 },
+        "creatorAvatar": { "type": "string", "maxLength": 500 },
+        "recipientName": { "type": "string", "maxLength": 80 },
+        "recipientMeta": { "type": "string", "maxLength": 60 },
+        "recipientAvatar": { "type": "string", "maxLength": 500 },
+        "unreadByCreator": { "type": "boolean" },
+        "unreadByRecipient": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "creatorUid", "recipientUid", "requestId", "shortTopic",
+        "lastTimestamp", "creatorName", "creatorMeta", "creatorAvatar",
+        "recipientName", "recipientMeta", "recipientAvatar",
+        "unreadByCreator", "unreadByRecipient", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Immutable message inside a peer conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "timestamp": { "type": "string", "maxLength": 40 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "senderName", "text", "timestamp", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Owner-scoped campus alert and activity update.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recipientUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["response", "message", "status"] },
+        "actor": { "type": "string", "maxLength": 80 },
+        "textPrefix": { "type": "string", "maxLength": 240 },
+        "highlight": { "type": "string", "maxLength": 160 },
+        "textSuffix": { "type": "string", "maxLength": 120 },
+        "kindLabel": { "type": "string", "maxLength": 40 },
+        "unread": { "type": "boolean" },
+        "actionLabel": { "type": "string", "maxLength": 40 },
+        "actionRoute": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "recipientUid", "kind", "textPrefix",
+        "kindLabel", "unread", "createdAt", "updatedAt"
+      ]
+    },
+    "PeerReview": {
+      "title": "PeerReview",
+      "description": "Public campus peer review submitted after completing a help task.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reviewerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reviewerName": { "type": "string", "maxLength": 80 },
+        "reviewerMeta": { "type": "string", "maxLength": 120 },
+        "reviewerAvatar": { "type": "string", "maxLength": 500 },
+        "date": { "type": "string", "maxLength": 40 },
+        "rating": { "type": "string", "maxLength": 15 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "reviewerUid", "reviewerName", "reviewerMeta",
+        "reviewerAvatar", "date", "rating", "comment", "isPublic", "createdAt"
+      ]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Reporter-scoped campus safety or academic integrity report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reporterUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "details": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "reporterUid", "reporterName", "reason", "details", "status", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student public campus profile (non-PII fields)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only private PII document (email, roll number, blocked peers)."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/HelpRequest" },
+      "description": "Campus peer help requests."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/PeerOffer" },
+      "description": "Peer offers and short notes linked to help requests."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityTask" },
+      "description": "Active and completed collaborations between peers."
+    },
+    "/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Shared 1-to-1 peer conversation headers."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Immutable chat messages inside a shared thread."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/PeerReview" },
+      "description": "Public campus peer reviews."
+    },
+    "/safetyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Reporter-scoped campus safety and moderation reports."
+    }
+  }
+}

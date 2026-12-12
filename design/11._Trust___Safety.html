@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust &amp; Safety — PeerBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e74cf57fd65f15d6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172554',
+        'royal-blue': '#2563EB',
+        'soft-violet': '#7C3AED',
+        'primary': '#004AC6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'primary-95': '#EEF0FF',
+        'primary-90': '#DBE1FF',
+        'secondary': '#4F5C8E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B7C4FD',
+        'on-secondary-container': '#435081',
+        'tertiary': '#6A1EDB',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8343F4',
+        'on-tertiary-container': '#F7EDFF',
+        'tertiary-95': '#F7EDFF',
+        'tertiary-90': '#EADDFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8FF',
+        'on-background': '#172554',
+        'surface': '#FAF8FF',
+        'surface-dim': '#D9D9E5',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F3FE',
+        'surface-container': '#EDEDF9',
+        'surface-container-high': '#E7E7F3',
+        'surface-container-highest': '#E1E2ED',
+        'on-surface': '#172554',
+        'surface-variant': '#DFE1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#737686',
+        'outline-variant': '#C3C6D7',
+        'inverse-surface': '#172554',
+        'inverse-on-surface': '#F0F0FB',
+        'inverse-primary': '#B4C5FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#2F1500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'card': '14px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen">
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-surface-container-lowest border-r border-outline-variant z-30 min-h-screen">
+    <div class="p-5 border-b border-outline-variant">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-DEFAULT bg-gradient-to-br from-royal-blue to-soft-violet flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </span>
+        <div>
+          <span class="font-headline text-title-md text-deep-navy block leading-none">PeerBridge</span>
+          <span class="font-label text-label-md text-on-surface-variant">BCET Durgapur</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="p-4">
+      <a href="../post-request/PostRequest.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-primary text-on-primary shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-lg">Post a Request</span>
+      </a>
+    </div>
+
+    <nav aria-label="Sidebar" class="flex-1 px-3 py-2 flex flex-col gap-1 overflow-y-auto">
+      <a href="../dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="../explore/ExploreRequests.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+        <span>Explore Requests</span>
+      </a>
+      <a href="../my-activities/MyActivities.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+        <span>My Activities</span>
+      </a>
+      <a href="../messages/Messages.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+          <span>Messages</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">3</span>
+      </a>
+      <a href="../notifications/Notifications.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span>Notifications</span>
+        </span>
+        <span class="px-2 py-0.5 rounded-full bg-tertiary-95 text-tertiary font-label text-label-md tabular-nums">4</span>
+      </a>
+      <a href="../profile/StudentProfile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span>Profile</span>
+      </a>
+      <a href="TrustSafety.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-primary-95 text-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+        <span>Trust &amp; Safety</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-outline-variant flex items-center justify-between gap-2">
+      <a href="../profile/StudentProfile.html" class="flex items-center gap-2.5 min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfAR6jC8h5Kg3YN5QvxPbLLadX0VhxD64Wtj0MUlMWokPe3OQb2j3carMpf2DBGqWOydw1GfJ9hExOcxgzUJeNO_6VgHUw9wsK_yz8rF3s4xoQYcsKIPxBkGBHqpCIEo-RcGhLjd7XLwjW9w0YkPjor4UHDl6JwkXBES8U5gKsuxHDve6PIogqT2bajkuYuTVYm9-8OqkxXVJ_9IeX3kv9BGzrYOWUCqahujnbmwnWalQ-xSJj" alt="Aarav Chatterjee" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="dd09fbd39f245d25===../../images/avatar_aarav.jpg">
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-deep-navy truncate">Aarav Chatterjee</p>
+          <p class="font-label text-label-md text-on-surface-variant truncate">CSE • 5th Sem</p>
+        </div>
+      </a>
+      <a href="../auth/AuthPortal.html" aria-label="Sign out" class="p-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-deep-navy">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-4 h-14 flex items-center justify-between">
+    <span class="font-headline text-title-md text-deep-navy">Trust &amp; Safety</span>
+    <a href="../profile/StudentProfile.html">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfAR6jC8h5Kg3YN5QvxPbLLadX0VhxD64Wtj0MUlMWokPe3OQb2j3carMpf2DBGqWOydw1GfJ9hExOcxgzUJeNO_6VgHUw9wsK_yz8rF3s4xoQYcsKIPxBkGBHqpCIEo-RcGhLjd7XLwjW9w0YkPjor4UHDl6JwkXBES8U5gKsuxHDve6PIogqT2bajkuYuTVYm9-8OqkxXVJ_9IeX3kv9BGzrYOWUCqahujnbmwnWalQ-xSJj" alt="Aarav Chatterjee" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-stitch-original-src="dd09fbd39f245d25===../../images/avatar_aarav.jpg">
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="lg:pl-64 pb-24 lg:pb-10 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-8">
+
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-md text-deep-navy">Campus Trust &amp; Safety</h1>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">Community guidelines, peer reviews, and safety controls for BCET Durgapur.</p>
+      </div>
+
+      <!-- Community Guidelines -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">school</span>
+          <h2 class="font-title text-title-md text-deep-navy">Academic Integrity</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Use PeerBridge for tutoring, notes, and project guidance — never for exam malpractice or plagiarism.</p>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[24px] text-tertiary" aria-hidden="true">handshake</span>
+          <h2 class="font-title text-title-md text-deep-navy">Clear Agreements</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Confirm whether a task is Voluntary or Paid, plus its deadline, in chat before starting work.</p>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-5 shadow-sm flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[24px] text-success" aria-hidden="true">shield</span>
+          <h2 class="font-title text-title-md text-deep-navy">Respectful Campus Conduct</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Every student is verified via BCET email. Harassment, spam, or no-shows result in account suspension.</p>
+        </div>
+      </section>
+
+      <!-- Success Banner -->
+      <div id="safety-success" hidden class="bg-success-container text-on-success-container rounded-card p-4 flex items-center gap-3">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <p id="safety-success-msg" class="font-label text-label-lg">Submitted successfully.</p>
+      </div>
+
+      <!-- Two Column: Review Form & Report / Block Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- Leave a Peer Review -->
+        <form class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col gap-4" onsubmit="submitSafetyForm(event, &#39;Your peer review has been published!&#39;)">
+          <h2 class="font-headline text-title-lg text-deep-navy">Leave a Peer Review</h2>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-deep-navy">Completed Task</span>
+            <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>DBMS Normalization &amp; ER Diagram (Ananya Sen)</option>
+              <option>Git Branching &amp; Merge Conflict (Rohan Das)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-deep-navy">Rating</span>
+            <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>5 ★ — Excellent &amp; Helpful</option>
+              <option>4 ★ — Good Collaboration</option>
+              <option>3 ★ — Okay</option>
+              <option>2 ★ — Needs Improvement</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-deep-navy">Feedback</span>
+            <textarea rows="3" required placeholder="Share how your peer helped you..." class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </label>
+          <button type="submit" class="px-5 py-2.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container self-start">Submit Review</button>
+        </form>
+
+        <!-- Report or Block a Peer -->
+        <div class="flex flex-col gap-6">
+          <form class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 shadow-sm flex flex-col gap-4" onsubmit="submitSafetyForm(event, &#39;Report received. Campus moderators will review within 24 hours.&#39;)">
+            <h2 class="font-headline text-title-lg text-deep-navy">Report an Issue or Peer</h2>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-deep-navy">Reason</span>
+              <select class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option>Academic integrity violation</option>
+                <option>Spam or misleading request</option>
+                <option>Harassment or disrespectful behavior</option>
+                <option>Payment or agreement dispute</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-deep-navy">Details</span>
+              <textarea rows="3" required placeholder="Describe what happened..." class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+            </label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="px-5 py-2.5 rounded-DEFAULT bg-error text-on-error font-label text-label-lg">Submit Report</button>
+              <button type="button" onclick="document.getElementById(&#39;block-modal&#39;).hidden = false" class="px-4 py-2.5 rounded-DEFAULT border border-outline-variant text-deep-navy font-label text-label-lg hover:bg-surface-container-low">Block a Peer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Block Confirmation Modal -->
+  <div id="block-modal" hidden role="dialog" aria-modal="true" aria-labelledby="block-title" class="fixed inset-0 z-50 bg-deep-navy/50 flex items-center justify-center p-4">
+    <div class="bg-surface-container-lowest rounded-card border border-outline-variant p-6 max-w-sm w-full shadow-lg flex flex-col gap-4">
+      <h2 id="block-title" class="font-headline text-title-lg text-deep-navy">Block Student?</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Blocked students cannot send you messages or apply to your requests. You can unblock them anytime.</p>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" onclick="document.getElementById(&#39;block-modal&#39;).hidden = true" class="px-4 py-2 rounded-DEFAULT border border-outline-variant font-label text-label-lg text-deep-navy">Cancel</button>
+        <button type="button" onclick="confirmBlock()" class="px-4 py-2 rounded-DEFAULT bg-error text-on-error font-label text-label-lg">Block Peer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-around py-2 px-1">
+    <a href="../dashboard/StudentDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+      <span class="font-label text-label-md">Home</span>
+    </a>
+    <a href="../explore/ExploreRequests.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+      <span class="font-label text-label-md">Explore</span>
+    </a>
+    <a href="../post-request/PostRequest.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+      <span class="font-label text-label-md">Post</span>
+    </a>
+    <a href="../messages/Messages.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+      <span class="font-label text-label-md">Messages</span>
+    </a>
+    <a href="../profile/StudentProfile.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant px-2 py-1">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      <span class="font-label text-label-md">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    function submitSafetyForm(e, msg) {
+      e.preventDefault();
+      document.getElementById('safety-success-msg').textContent = msg;
+      document.getElementById('safety-success').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function confirmBlock() {
+      document.getElementById('block-modal').hidden = true;
+      document.getElementById('safety-success-msg').textContent = 'Peer has been blocked.';
+      document.getElementById('safety-success').hidden = false;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "PeerBridge",
+  "description": "PeerBridge connects BCET Durgapur students who need academic, project, design, or campus help with verified peers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
